@@ -34,13 +34,13 @@
     "author": "",
     "license": "AGPL-3.0-only",
     "devDependencies": {
+        "@skillit/typedoc": "^2.0.4",
         "@types/bun": "^1.4.4",
         "@types/node": "^26.6.6",
         "@types/prismjs": "^1.26.6",
-        "node-html-parser": "^9.0.7",
+        "linkedom": "^0.18.15",
         "nodemon": "^3.1.14",
         "prismjs": "^1.30.0",
-        "@skillit/typedoc": "^2.0.4",
         "typedoc": "^0.28.20"
     }
 }

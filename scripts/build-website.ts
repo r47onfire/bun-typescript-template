@@ -1,4 +1,4 @@
-import { parse } from "node-html-parser";
+import { parseHTML } from "linkedom";
 import Prism from "prismjs";
 import { build } from "./build-common.js";
 
@@ -18,10 +18,10 @@ await build({
             setup(build) {
                 build.onLoad({ filter: /\.html$/ }, async (args) => {
                     const html = await Bun.file(args.path).text();
-                    const dom = parse(html);
-                    Prism.highlightAllUnder(dom as any as HTMLElement);
+                    const { document } = parseHTML(html);
+                    Prism.highlightAllUnder(document);
                     return {
-                        contents: dom.outerHTML,
+                        contents: document.toString(),
                         loader: "html",
                     };
                 });
